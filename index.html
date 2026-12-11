@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ressources simples et gratuites pour les professeurs du collège." />
+  <title>Ressources profs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <h1>Ressources profs</h1>
+        <p>Des cours prêts à utiliser, classés par matière.</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button">Thème sombre</button>
+    </header>
+
+    <section class="group" aria-labelledby="subjects-title">
+      <h2 id="subjects-title">Matières</h2>
+      <div class="resource-list">
+        <a class="resource" href="subject.html?subject=maths">
+          <span><strong>Mathématiques</strong><small>Cours, activités et évaluations du collège</small></span><span class="arrow">→</span>
+        </a>
+        <a class="resource" href="subject.html?subject=francais">
+          <span><strong>Français</strong><small>Études de textes, langue et expression</small></span><span class="arrow">→</span>
+        </a>
+        <a class="resource" href="subject.html?subject=anglais">
+          <span><strong>Anglais LV1</strong><small>Séquences, documents et fiches élèves</small></span><span class="arrow">→</span>
+        </a>
+        <a class="resource" href="subject.html?subject=histoire">
+          <span><strong>Histoire-Géographie</strong><small>Repères, cartes et activités</small></span><span class="arrow">→</span>
+        </a>
+        <a class="resource" href="subject.html?subject=svt">
+          <span><strong>SVT</strong><small>Fiches de cours et démarches scientifiques</small></span><span class="arrow">→</span>
+        </a>
+        <a class="resource" href="subject.html?subject=physique">
+          <span><strong>Physique-Chimie</strong><small>Expériences, cours et protocoles</small></span><span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="formats-title">
+      <h2 id="formats-title">Formats</h2>
+      <div class="resource-list">
+        <a class="resource" href="subject.html?filter=cours"><span><strong>Cours</strong><small>Documents structurés à distribuer</small></span><span class="arrow">→</span></a>
+        <a class="resource" href="subject.html?filter=activites"><span><strong>Activités</strong><small>Supports de séance et exercices</small></span><span class="arrow">→</span></a>
+        <a class="resource" href="subject.html?filter=evaluations"><span><strong>Évaluations</strong><small>Contrôles et corrigés à ajouter</small></span><span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <footer>Les PDF seront ajoutés ici progressivement.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
