@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Prévisualisation PDF — Ressources profs</title><link rel="stylesheet" href="styles.css" /><style>.pdf-preview embed{display:block;width:100%;height:100%;border:0}.pdf-unavailable{height:100%;min-height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;color:#6b7078}.pdf-unavailable h2{margin:12px 0 8px;font-size:22px;color:#25282d}.pdf-unavailable p{margin-bottom:8px}.pdf-unavailable small{max-width:420px;color:#969ba2;font-size:13px}.pdf-error-code{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.06em;color:#d9dce1}body.dark .pdf-unavailable h2{color:#e8eaed}body.dark .pdf-error-code{color:#454a53}</style></head>
+<title>Prévisualisation PDF — Ressources profs</title><link rel="stylesheet" href="styles.css" /><style>.pdf-preview embed{display:block;width:100%;height:100%;border:0}</style></head>
 <body><main class="shell pdf-shell">
   <a class="back" id="backPdf" href="index.html">← Retour</a>
   <header class="subject-hero preview-header"><div><h1 id="previewTitle">Prévisualisation PDF</h1><p id="previewIntro">Le document s’affiche directement dans le navigateur.</p></div><div class="pdf-toolbar" aria-label="Contrôles du PDF"><button id="zoomOut" type="button" title="Réduire le zoom">−</button><span id="zoomValue">100 %</span><button id="zoomIn" type="button" title="Augmenter le zoom">+</button><button id="fullscreenPdf" type="button">Plein écran</button></div></header>
-  <section class="pdf-preview" aria-label="Prévisualisation du PDF"><div id="pdfUnavailable" class="pdf-unavailable" hidden><div class="pdf-error-code">404</div><h2>PDF indisponible</h2><p>Ce document n’a pas encore été ajouté.</p><small>Revenez plus tard ou utilisez le bouton « Retour » pour consulter un autre chapitre.</small></div><embed id="pdfPreview" type="application/pdf" aria-label="Prévisualisation du PDF" /></section>
+  <section class="pdf-preview" aria-label="Prévisualisation du PDF"><embed id="pdfPreview" type="application/pdf" aria-label="Prévisualisation du PDF" /></section>
   <footer>Soyez libre d'imprimer, de télécharger ou de modifier ce contenu. Cependant, ne le redistribuez pas sans crédits.</footer>
-  <script src="app.js?v=pdf-direct-load-1"></script>
+  <script src="app.js?v=no-custom-404-1"></script>
 </main></body></html>
