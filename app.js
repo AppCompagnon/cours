@@ -7,7 +7,15 @@ if(key&&subjects[key]&&document.querySelector('#classes')){document.title=subjec
 if(key&&subjects[key]&&level&&document.querySelector('#categories')){document.title=subjects[key].title+' '+level+' — Ressources profs';document.querySelector('#categoryTitle').textContent=subjects[key].title+' · '+level;document.querySelector('#categoryIntro').textContent='Choisissez un chapitre.';document.querySelector('#backLink').href=`subject.html?subject=${key}`;document.querySelector('#categories').innerHTML=(chapters[key]?.[level]||[]).map((a,index)=>`<a class="resource" href="pdf.html?subject=${key}&level=${encodeURIComponent(level)}&category=${encodeURIComponent(a)}"><span><strong>Chapitre ${index+1} · ${a}</strong><small>Cours et documents du chapitre</small></span><span class="arrow">→</span></a>`).join('')}
 if(key&&level&&category&&document.querySelector('#pdfs')){const fileBase=`pdf/${slug(key)}-${slug(level)}-${slug(category)}`;document.title=category+' — Ressources profs';document.querySelector('#pdfTitle').textContent=category;document.querySelector('#pdfIntro').textContent=`${subjects[key]?.title||''} · ${level}`;document.querySelector('#backPdf').href=`category.html?subject=${key}&level=${encodeURIComponent(level)}`;const pdfs=[['Cours','Cours du chapitre',`${fileBase}-cours.pdf`],['Activité','Support élève',`${fileBase}-activite.pdf`],['Évaluation','Contrôle et corrigé',`${fileBase}-evaluation.pdf`]];document.querySelector('#pdfs').innerHTML=pdfs.map(([a,b,c])=>`<a class="resource" href="pdf-viewer.html?subject=${key}&level=${encodeURIComponent(level)}&category=${encodeURIComponent(category)}&file=${encodeURIComponent(c)}&title=${encodeURIComponent(a+' · '+category)}"><span><strong>${a}</strong><small>${b} · ${c}</small></span><span class="arrow">→</span></a>`).join('')}
 if(document.querySelector('#pdfPreview')){const file=params.get('file');const title=params.get('title')||'Prévisualisation PDF';const preview=document.querySelector('#pdfPreview');const fullscreenButton=document.querySelector('#fullscreenPdf');const validFile=file&&/^pdf\/[a-z0-9-]+\.pdf$/i.test(file);const fileUrl=validFile?new URL(file,location.href).href:'';document.title=title+' — Ressources profs';document.querySelector('#previewTitle').textContent=title;document.querySelector('#previewIntro').textContent=`${subjects[key]?.title||''} · ${level||''} · ${category||''}`;document.querySelector('#backPdf').href=key&&level&&category?`pdf.html?subject=${key}&level=${encodeURIComponent(level)}&category=${encodeURIComponent(category)}`:'index.html';fullscreenButton.addEventListener('click',()=>{if(validFile)window.open(fileUrl,'_blank','noopener,noreferrer')});if(validFile)preview.src=fileUrl}
-const toggle=document.querySelector('#themeToggle');
-const apply=dark=>{document.body.classList.toggle('dark',dark);if(toggle)toggle.textContent=dark?'Thème clair':'Thème sombre'};
+let toggle=document.querySelector('#themeToggle');
+if(!toggle){
+  toggle=document.createElement('button');
+  toggle.className='theme-toggle';
+  toggle.id='themeToggle';
+  toggle.type='button';
+  toggle.textContent='Thème sombre';
+  document.querySelector('.shell')?.prepend(toggle);
+}
+const apply=dark=>{document.body.classList.toggle('dark',dark);toggle.textContent=dark?'Thème clair':'Thème sombre'};
 apply(false);
-if(toggle)toggle.addEventListener('click',()=>apply(!document.body.classList.contains('dark')));
+toggle.addEventListener('click',()=>apply(!document.body.classList.contains('dark')));
